@@ -22,7 +22,7 @@
 
 + (NSDate *)dateAtIndexPath:(NSIndexPath *)indexPath firstDate:(NSDate *)firstDate {
     NSDate *firstDay = [NSDate  dateForFirstDayInSection:indexPath.section firstDate:firstDate];
-    NSInteger weekDay = [firstDay weekday];
+    NSInteger weekDay = [firstDay zbj_weekday];
     NSDate *dateToReturn = nil;
     
     if (indexPath.row < (weekDay - 1) || indexPath.row > weekDay - 1 + [NSDate numberOfDaysInMonth:firstDay] - 1) {

@@ -253,19 +253,19 @@
     
     // if headStyle is `ZBJCalendarViewHeadStyleCurrentWeek`, the first month is special
     if (self.headStyle == ZBJCalendarViewHeadStyleCurrentWeek && section == 0) {
-        NSInteger weekDay = [self.firstDate weekday];
+        NSInteger weekDay = [self.firstDate zbj_weekday];
         NSDate *lastDateOfMonth = [self.firstDate lastDateOfMonth];
-        NSInteger lastDateOfMonthWeekDay = [lastDateOfMonth weekday];
+        NSInteger lastDateOfMonthWeekDay = [lastDateOfMonth zbj_weekday];
         NSInteger items = weekDay + [NSDate numberOfNightsFromDate:self.firstDate toDate:lastDateOfMonth] + 7 - lastDateOfMonthWeekDay;
         return items;
     }
     
     // normal logic
     NSDate *firstDay = [NSDate dateForFirstDayInSection:section firstDate:self.firstDate];
-    NSInteger weekDay = [firstDay weekday] -1;
+    NSInteger weekDay = [firstDay zbj_weekday] -1;
     
     NSDate *lastDateOfMonth = [firstDay lastDateOfMonth];
-    NSInteger lastWeekDay = [lastDateOfMonth weekday];
+    NSInteger lastWeekDay = [lastDateOfMonth zbj_weekday];
     
     NSInteger items =  weekDay + [NSDate numberOfDaysInMonth:firstDay] + 7 - lastWeekDay;    return items;
 }

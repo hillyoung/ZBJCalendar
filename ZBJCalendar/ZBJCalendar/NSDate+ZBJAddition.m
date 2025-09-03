@@ -101,7 +101,7 @@ const char * const JmoLocaleStoreKey = "jmo.locale";
 
 - (NSDate *)firstDateOfWeek {
     
-    NSInteger weekDay = self.weekday;
+    NSInteger weekDay = self.zbj_weekday;
     
     NSCalendar *calendar = [self.class gregorianCalendar];
     NSDateComponents *components = [calendar components:NSCalendarUnitYear | NSCalendarUnitMonth | NSCalendarUnitDay | NSCalendarUnitWeekday fromDate:self];
@@ -117,7 +117,7 @@ const char * const JmoLocaleStoreKey = "jmo.locale";
     return [calendar dateFromComponents:components];
 }
 
-- (NSInteger)weekday {
+- (NSInteger)zbj_weekday {
     NSCalendar *calendar = [self.class gregorianCalendar];
     NSDateComponents *compoents = [calendar components:NSCalendarUnitWeekday fromDate:self];
     return compoents.weekday;

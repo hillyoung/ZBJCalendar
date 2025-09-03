@@ -26,7 +26,7 @@
 - (NSDate *)firstDateOfWeek;
 - (NSDate *)lastDateOfMonth;
 
-- (NSInteger)weekday;
+- (NSInteger)zbj_weekday;
 
 - (BOOL)isToday;
 - (BOOL)isWeekend;
